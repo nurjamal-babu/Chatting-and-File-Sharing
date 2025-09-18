@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat & Share</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+  <div id="chat-container"
+    class="flex flex-col h-screen max-w-2xl mx-auto bg-white shadow-2xl rounded-t-2xl overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold">Chat & Share</h1>
+      <span class="text-sm">Online</span>
+    </div>
+    <!-- Messages Area -->
+    <div id="messages" class="flex-1 p-4 overflow-y-auto flex flex-col space-y-3"></div>
+    <!-- Input Forms -->
+    <div class="p-4 bg-gray-50 border-t border-gray-200">
+      <form id="message-form" class="flex space-x-2 mb-3">
+        <input id="message-input" type="text" placeholder="Type your message..."
+          class="flex-1 p-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required>
+        <button type="submit"
+          class="px-5 py-3 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition">Send</button>
+      </form>
+      <form id="file-form" class="flex space-x-2" enctype="multipart/form-data">
+        <input type="file" id="file-input" name="file" accept="image/jpeg,image/png,application/pdf,text/plain"
+          class="flex-1 p-2 border border-gray-300 rounded-full text-sm">
+        <button type="submit"
+          class="px-5 py-3	bg-green-500 text-white rounded-full hover:bg-green-600 transition">Upload</button>
+      </form>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

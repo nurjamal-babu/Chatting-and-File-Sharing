@@ -1,0 +1,110 @@
+/* Custom styles for chat app with sender/receiver message alignment */
+#messages {
+  scroll-behavior: smooth;
+}
+
+/* Sender's messages (right-aligned, blue) */
+.message-sender {
+  background: #3b82f6;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 18px 18px 4px 18px;
+  max-width: 70%;
+  margin-left: auto;
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-break: break-word;
+  animation: slideInRight 0.3s ease;
+}
+
+/* Receiver's messages (left-aligned, gray) */
+.message-receiver {
+  background: #e5e7eb;
+  color: #111827;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 4px;
+  max-width: 70%;
+  margin-right: auto;
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-break: break-word;
+  animation: slideInLeft 0.3s ease;
+}
+
+/* File links container */
+.message-sender div, .message-receiver div {
+  display: block;
+  word-break: break-all;
+}
+
+/* File links */
+.message-sender a, .message-receiver a {
+  color: #10b981;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.message-sender a:hover, .message-receiver a:hover {
+  color: #059669;
+}
+
+/* Animations */
+@keyframes slideInRight {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Scrollbar styling */
+#messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+#messages::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 3px;
+}
+
+#messages::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 3px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  #chat-container {
+    max-width: 100%;
+    border-radius: 0;
+    height: 100vh;
+  }
+
+  .message-sender, .message-receiver {
+    max-width: 85%;
+  }
+
+  #message-input, #file-input {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+}
+
+/* Input focus and error states */
+#message-input:invalid, #file-input:invalid {
+  border-color: #ef4444;
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
